@@ -1,4 +1,3 @@
-<img width="934" height="640" alt="menu" src="https://github.com/user-attachments/assets/4ffc58b5-2c98-448e-a8b9-5e91418d7110" />
 # AX-DL 🎬
 
 **AX-DL** is a lightweight, interactive command-line video and audio downloader powered by `yt-dlp`. No need to memorize complex terminal flags—just run the script, pick your quality, and download.
@@ -12,6 +11,7 @@
 * **🎞️ Quality Presets & Custom Formats:** Pick from preset resolutions, extract audio-only MP3s, or inspect raw stream IDs.
 * **📦 Bulk Batch Downloading:** Queue multiple URLs from a `.txt` file (automatically strips Windows line endings, blank lines, and `#` comments).
 * **📁 Flexible Save Paths:** Choose your output folder at startup, switch anytime inside the menu, or override it via environment variable.
+* 
 <img width="934" height="640" alt="menu" src="https://github.com/user-attachments/assets/b2360d13-697e-4642-ab38-4327ff0188a7" />
 <img width="1013" height="865" alt="3" src="https://github.com/user-attachments/assets/53668b82-acc9-42ad-9ee4-2b577e2a2a4a" />
 <img width="930" height="700" alt="2" src="https://github.com/user-attachments/assets/088b7832-7234-42a5-bb1b-246a23d15611" />

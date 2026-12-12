@@ -9,23 +9,12 @@ A lightweight, interactive CLI video and audio downloader powered by `yt-dlp`.
 - **Bulk Batch Downloading:** Download multiple URLs from a `.txt` file (automatically cleans Windows line endings, blank lines, and `#` comments).
 - **Flexible Save Paths:** Pick your download location at startup or anytime from the menu.
 
-## ⚡ One-Line Install & Run (No Git Required)
-
-Download and launch AX-DL immediately in your terminal:
-```bash
-curl -fsSL https://githubusercontent.com -o ax-dl.sh && chmod +x ax-dl.sh && ./ax-dl.sh
-```
-
-### Optional: Install Globally (`ax-dl` from anywhere)
-```bash
-sudo curl -fsSL https://githubusercontent.com -o /usr/local/bin/ax-dl && sudo chmod +x /usr/local/bin/ax-dl && ax-dl
-```
 
 ## 🚀 Quick Start (With Git)
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com
+git clone [https://github.com](https://github.com/AzyronX/AX-DL)
 
 # 2. Enter the directory
 cd AX-DL

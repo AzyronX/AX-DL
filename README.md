@@ -11,7 +11,9 @@
 * **🎞️ Quality Presets & Custom Formats:** Pick from preset resolutions, extract audio-only MP3s, or inspect raw stream IDs.
 * **📦 Bulk Batch Downloading:** Queue multiple URLs from a `.txt` file (automatically strips Windows line endings, blank lines, and `#` comments).
 * **📁 Flexible Save Paths:** Choose your output folder at startup, switch anytime inside the menu, or override it via environment variable.
-* 
+
+## 🖥️ Terminal Preview
+
 <img width="934" height="640" alt="menu" src="https://github.com/user-attachments/assets/b2360d13-697e-4642-ab38-4327ff0188a7" />
 <img width="1013" height="865" alt="3" src="https://github.com/user-attachments/assets/53668b82-acc9-42ad-9ee4-2b577e2a2a4a" />
 <img width="930" height="700" alt="2" src="https://github.com/user-attachments/assets/088b7832-7234-42a5-bb1b-246a23d15611" />
@@ -23,7 +25,7 @@
 ### Option 1: Instant Run (No Git Required)
 Download the script directly and launch it in three commands:
 ```bash
-curl -O https://githubusercontent.com
+curl -LO https://https://github.com/AzyronX/AX-DL/releases/download/v1.0.0/ax-dl.sh
 chmod +x ax-dl.sh
 ./ax-dl.sh
 ```

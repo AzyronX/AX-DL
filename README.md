@@ -1,10 +1,5 @@
 # AX-DL 🎬
 
-![Platform](https://shields.io)
-![Language](https://shields.io)
-![Powered By](https://shields.io)
-![License](https://shields.io)
-
 **AX-DL** is a lightweight, interactive command-line video and audio downloader powered by `yt-dlp`. No need to memorize complex terminal flags—just run the script, pick your quality, and download.
 
 ---

@@ -15,7 +15,9 @@
 ## 🖥️ Terminal Preview
 
 <img width="934" height="640" alt="menu" src="https://github.com/user-attachments/assets/b2360d13-697e-4642-ab38-4327ff0188a7" />
+
 <img width="1013" height="865" alt="3" src="https://github.com/user-attachments/assets/53668b82-acc9-42ad-9ee4-2b577e2a2a4a" />
+
 <img width="930" height="700" alt="2" src="https://github.com/user-attachments/assets/088b7832-7234-42a5-bb1b-246a23d15611" />
 
 ---

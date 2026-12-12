@@ -14,7 +14,7 @@ A lightweight, interactive CLI video and audio downloader powered by `yt-dlp`.
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com](https://github.com/AzyronX/AX-DL)
+git clone https://github.com/AzyronX/AX-DL.git
 
 # 2. Enter the directory
 cd AX-DL

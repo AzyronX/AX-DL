@@ -25,7 +25,7 @@
 ### Option 1: Instant Run (No Git Required)
 Download the script directly and launch it in three commands:
 ```bash
-curl -LO https://https://github.com/AzyronX/AX-DL/releases/download/v1.0.0/ax-dl.sh
+curl -LO https://github.com/AzyronX/AX-DL/releases/download/v1.0.0/ax-dl.sh
 chmod +x ax-dl.sh
 ./ax-dl.sh
 ```

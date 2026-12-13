@@ -59,6 +59,44 @@ sync_cookie_mode() {
 }
 
 # ==============================================================================
+# Smart yt-dlp Updater (Handles pipx, pip/venv, and standalone binaries)
+# ==============================================================================
+run_ytdlp_upgrade() {
+    local ytdlp_bin real_bin first_line
+    ytdlp_bin=$(command -v yt-dlp 2>/dev/null)
+
+    if [[ -z "$ytdlp_bin" ]]; then
+        echo -e "  ${RED}[✘] yt-dlp is not installed.${NC}"
+        return 1
+    fi
+
+    real_bin=$(readlink -f "$ytdlp_bin" 2>/dev/null || echo "$ytdlp_bin")
+
+    # 1. Check if installed via pipx (either by resolved symlink path or pipx list)
+    if [[ "$ytdlp_bin" == *"/pipx/"* || "$real_bin" == *"/pipx/"* ]] && command -v pipx &> /dev/null; then
+        pipx upgrade yt-dlp
+        return $?
+    fi
+    if command -v pipx &> /dev/null && pipx list --short 2>/dev/null | grep -qi "^yt-dlp"; then
+        pipx upgrade yt-dlp
+        return $?
+    fi
+
+    # 2. Check if yt-dlp is a Python script (pip / venv install)
+    IFS= read -r first_line < "$ytdlp_bin" 2>/dev/null
+    first_line="${first_line%$'\r'}"
+    if [[ "$first_line" == "#!"*python* ]]; then
+        local shebang_cmd=(${first_line#\#!})
+        "${shebang_cmd[@]}" -m pip install -U "yt-dlp[default]" 2>/dev/null \
+            || "${shebang_cmd[@]}" -m pip install --break-system-packages -U "yt-dlp[default]"
+        return $?
+    fi
+
+    # 3. Fallback for standalone release binary
+    yt-dlp -U
+}
+
+# ==============================================================================
 # First-Time User Dependency Check & Auto-Installer
 # ==============================================================================
 install_missing_packages() {
@@ -81,11 +119,11 @@ install_missing_packages() {
         return 1
     fi
 
-    # Upgrade yt-dlp via pipx if available so YouTube JS player patches stay current
-    if command -v pipx &> /dev/null && pipx list 2>/dev/null | grep -q "yt-dlp"; then
+    # Keep yt-dlp + EJS challenge solver current if already installed via pip/pipx
+    if command -v yt-dlp &> /dev/null; then
         echo
-        echo -e "  ${CYAN}[i] Updating yt-dlp via pipx for latest YouTube support...${NC}"
-        pipx upgrade yt-dlp
+        echo -e "  ${CYAN}[i] Ensuring yt-dlp is on the latest release...${NC}"
+        run_ytdlp_upgrade
     fi
 }
 
@@ -145,7 +183,7 @@ check_dependencies() {
         if ! command -v yt-dlp &> /dev/null; then
             echo
             echo -e "  ${RED}${BOLD}[✘] Error: 'yt-dlp' is still missing and is required to run AX-DL.${NC}"
-            echo -e "  ${YELLOW}    Install it with: ${CYAN}pipx install yt-dlp${NC}  OR  ${CYAN}sudo apt install yt-dlp${NC}"
+            echo -e "  ${YELLOW}    Install it with: ${CYAN}pipx install \"yt-dlp[default]\"${NC}  OR  ${CYAN}sudo apt install yt-dlp${NC}"
             echo
             exit 1
         fi
@@ -483,16 +521,12 @@ bulk_download() {
 }
 
 # ==============================================================================
-# Update yt-dlp (Supports pipx, pip, and standalone binaries)
+# Update yt-dlp (Supports pipx, pip/venv, and standalone binaries)
 # ==============================================================================
 update_ytdlp() {
     echo -e "  ${CYAN}[i] Checking for yt-dlp updates...${NC}"
     echo
-    if command -v pipx &> /dev/null && pipx list 2>/dev/null | grep -q "yt-dlp"; then
-        pipx upgrade yt-dlp
-    else
-        yt-dlp -U
-    fi
+    run_ytdlp_upgrade
     echo
 }
 
